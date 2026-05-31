@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EconoVida - Mision 3 - Evaluamos una oferta</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--viu:#F26522;--viu-light:#FEE8D6;--viu-dark:#c04d10;--verde:#1A7A4A;--verde-light:#D4EDDA;--azul:#1A5276;--azul-light:#D6EAF8;--morado:#6C3483;--morado-light:#E8DAEF;--rojo:#922B21;--rojo-light:#FADBD8;--amarillo:#7D6608;--amarillo-light:#FEF9E7;--bg:#F7F3EF;--white:#fff;--text:#1A1A2E;--muted:#6B7280;--border:#E5E0D8;--line:#D1C9BF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+.header{background:var(--viu);box-shadow:0 2px 12px rgba(242,101,34,.3)}
+.hi{max-width:960px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;gap:12px}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;color:white}
+.logo span{color:var(--viu-light)}
+.hsep{color:rgba(255,255,255,.4)}
+.htitle{font-size:12px;color:rgba(255,255,255,.85)}
+.hbtns{margin-left:auto;display:flex;gap:8px}
+.hbtn{background:rgba(255,255,255,.15);color:white;border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:5px 14px;font-family:'Syne',sans-serif;font-weight:600;font-size:11px;cursor:pointer;transition:background .2s}
+.hbtn:hover{background:rgba(255,255,255,.25)}
+
+/* SELECTOR */
+#sel{max-width:960px;margin:0 auto;padding:36px 24px}
+.sel-title{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;text-align:center;margin-bottom:8px}
+.sel-sub{font-size:14px;color:var(--muted);text-align:center;margin-bottom:28px;line-height:1.6}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:16px}
+.fbtn{background:white;border:2px solid var(--border);border-radius:14px;padding:20px 14px;text-align:center;cursor:pointer;transition:all .25s;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.fbtn:hover{transform:translateY(-3px);box-shadow:0 4px 18px rgba(0,0,0,.1)}
+.ficon{font-size:32px;margin-bottom:8px}
+.fnombre{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;margin-bottom:4px}
+.foferta{font-size:11px;color:var(--muted);line-height:1.4}
+.btn-todos{display:block;width:100%;background:var(--viu);color:white;border:none;border-radius:10px;padding:12px;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:background .2s}
+.btn-todos:hover{background:var(--viu-dark)}
+
+/* FICHA */
+#ficha{display:none;max-width:760px;margin:0 auto;padding:28px 24px 48px}
+.back-btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--viu);font-weight:600;cursor:pointer;margin-bottom:20px;background:none;border:none;font-family:'DM Sans',sans-serif}
+.back-btn:hover{text-decoration:underline}
+
+/* HEADER DE FICHA */
+.ficha-head{border-radius:14px;padding:16px 20px;margin-bottom:16px;display:flex;align-items:center;gap:16px}
+.fh-icon{font-size:38px;flex-shrink:0}
+.fh-mision{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:white;margin-bottom:2px}
+.fh-sub{font-size:12px;color:rgba(255,255,255,.8)}
+.fh-badge{margin-left:auto;background:rgba(255,255,255,.2);color:white;padding:5px 14px;border-radius:20px;font-family:'Syne',sans-serif;font-weight:700;font-size:12px;white-space:nowrap}
+
+/* DATOS EQUIPO */
+.datos-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px}
+.dato{background:white;border-radius:10px;padding:11px 13px;box-shadow:0 1px 5px rgba(0,0,0,.06)}
+.dato label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:5px}
+.dato-linea{border-bottom:1.5px solid var(--line);height:20px}
+
+/* BLOQUES */
+.bloque{background:white;border-radius:12px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.bloque-titulo{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.bloque-titulo .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+/* OFERTA INFO */
+.oferta-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.oferta-item{background:var(--bg);border-radius:8px;padding:8px 10px}
+.oferta-item label{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;display:block;margin-bottom:3px}
+.oferta-item p{font-size:13px;color:var(--text);line-height:1.5;font-weight:500}
+.oferta-full{background:var(--bg);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.oferta-full label{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;display:block;margin-bottom:4px}
+.oferta-full p{font-size:12px;color:var(--text);line-height:1.6}
+.oferta-alert{border-radius:8px;padding:8px 12px;font-size:12px;font-weight:600;line-height:1.5;margin-top:6px}
+
+/* CAMPOS */
+.campo{margin-bottom:13px}
+.campo label{font-size:11px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.07em;display:block;margin-bottom:5px}
+.linea{border-bottom:1.5px solid var(--line);height:23px;margin-bottom:4px}
+.campo-2col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* CALCULO */
+.calc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.calc-item{background:var(--bg);border-radius:8px;padding:8px 10px;text-align:center}
+.calc-item label{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:5px}
+.calc-linea{border-bottom:2px solid var(--viu);height:22px;width:80%;margin:0 auto}
+
+/* DECISION */
+.decision-opts{display:flex;gap:10px;margin-top:8px}
+.dec-opt{flex:1;border:2px solid var(--border);border-radius:10px;padding:10px;text-align:center;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;transition:all .2s}
+.dec-opt:hover,.dec-opt.selected{border-color:var(--viu);background:var(--viu-light);color:var(--viu-dark)}
+.dec-opt.s-si:hover,.dec-opt.s-si.selected{border-color:var(--verde);background:var(--verde-light);color:var(--verde)}
+.dec-opt.s-no:hover,.dec-opt.s-no.selected{border-color:var(--rojo);background:var(--rojo-light);color:var(--rojo)}
+.dec-opt.s-cond:hover,.dec-opt.s-cond.selected{border-color:#B7950B;background:var(--amarillo-light);color:var(--amarillo)}
+
+/* PUNTUACION */
+.pts-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.pts-opt{display:flex;align-items:center;gap:6px;background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:12px;font-weight:500;transition:all .2s}
+.pts-opt:hover{border-color:var(--viu);background:var(--viu-light)}
+.pts-opt input{accent-color:var(--viu)}
+
+/* TODOS */
+#todos{display:none;max-width:960px;margin:0 auto;padding:28px 24px 48px}
+.todos-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mini-ficha{background:white;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.mini-head{padding:12px 16px;display:flex;align-items:center;gap:10px}
+.mini-head-tit{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:white}
+.mini-oferta-tit{font-size:11px;color:rgba(255,255,255,.8)}
+.mini-body{padding:12px 16px;font-size:12px;line-height:1.6;color:var(--text)}
+.mini-key{font-weight:600;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.07em;margin-top:6px;display:block}
+
+@media print{
+  .header,.hbtns,.back-btn,.btn-todos,#sel{display:none!important}
+  #ficha,#todos{display:block!important;padding:0;max-width:100%}
+  body{background:white}
+  .bloque,.dato{box-shadow:none;border:1px solid #ddd}
+  .ficha-head{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{margin:12mm;size:A4}
+  .bloque{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="hi">
+    <div class="logo">Econo<span>Vida</span></div>
+    <div class="hsep">|</div>
+    <div class="htitle">Sesion 8 - Mision 3 - Evaluamos una oferta</div>
+    <div class="hbtns">
+      <button class="hbtn" onclick="window.print()">Imprimir esta ficha</button>
+      <button class="hbtn" onclick="mostrarTodos()">Ver las 5 fichas</button>
+    </div>
+  </div>
+</header>
+
+<div id="sel">
+  <div class="sel-title">Mision 3 — Evaluamos una oferta</div>
+  <div class="sel-sub">Cada equipo recibe la oferta de su familia ficticia.<br>Analizadla con criterio economico y decidid si conviene o no.</div>
+  <div class="fgrid">
+    <div class="fbtn" onclick="cargar('garcia')" style="border-color:#E67E22">
+      <div class="ficon">👨‍👩‍👦</div>
+      <div class="fnombre" style="color:#E67E22">Familia Garcia</div>
+      <div class="foferta">Plan Familiar Total<br>Seguros Alvear</div>
+    </div>
+    <div class="fbtn" onclick="cargar('martin')" style="border-color:#27AE60">
+      <div class="ficon">👩‍👧</div>
+      <div class="fnombre" style="color:#27AE60">Familia Martin</div>
+      <div class="foferta">Tarjeta Plus<br>Ahorro en supermercado</div>
+    </div>
+    <div class="fbtn" onclick="cargar('ruiz')" style="border-color:#2471A3">
+      <div class="ficon">👨‍👩‍👧‍👦</div>
+      <div class="fnombre" style="color:#2471A3">Familia Ruiz</div>
+      <div class="foferta">Seguro de salud<br>Clinica Fuertes</div>
+    </div>
+    <div class="fbtn" onclick="cargar('lopez')" style="border-color:#8E44AD">
+      <div class="ficon">👴👵</div>
+      <div class="fnombre" style="color:#8E44AD">Familia Lopez</div>
+      <div class="foferta">Kit reformas bano<br>Todo incluido</div>
+    </div>
+    <div class="fbtn" onclick="cargar('soto')" style="border-color:#C0392B">
+      <div class="ficon">👨‍👩‍👧</div>
+      <div class="fnombre" style="color:#C0392B">Familia Soto</div>
+      <div class="foferta">Pack eficiencia energetica<br>SolarPlus Murcia</div>
+    </div>
+  </div>
+  <button class="btn-todos" onclick="mostrarTodos()">Ver y comparar las 5 ofertas</button>
+</div>
+
+<!-- FICHA INDIVIDUAL -->
+<div id="ficha">
+  <button class="back-btn" onclick="volver()">← Cambiar de familia</button>
+  <div class="ficha-head" id="fh"></div>
+
+  <div class="datos-row">
+    <div class="dato"><label style="color:var(--viu)">Integrantes del equipo</label><div class="dato-linea"></div></div>
+    <div class="dato"><label style="color:var(--viu)">Familia EconoVida</label><div class="dato-linea"></div></div>
+    <div class="dato"><label style="color:var(--viu)">Fecha</label><div class="dato-linea"></div></div>
+  </div>
+
+  <!-- BLOQUE 1: OFERTA -->
+  <div class="bloque">
+    <div class="bloque-titulo" id="b1tit"></div>
+    <div id="oferta-contenido"></div>
+  </div>
+
+  <!-- BLOQUE 2: ANALISIS TECNICAS -->
+  <div class="bloque">
+    <div class="bloque-titulo">
+      <div class="dot" style="background:#27AE60"></div>
+      <span style="color:#27AE60">2. Analisis de tecnicas publicitarias — ¿Que estrategias usa?</span>
+    </div>
+    <div class="campo">
+      <label>Tecnicas publicitarias que identificais en la forma de presentar la oferta</label>
+      <div class="linea"></div>
+      <div class="linea"></div>
+    </div>
+    <div class="campo">
+      <label>Explica como funciona cada tecnica detectada en esta oferta concreta</label>
+      <div class="linea"></div>
+      <div class="linea"></div>
+      <div class="linea"></div>
+    </div>
+    <div class="campo">
+      <label>¿Hay informacion que la oferta NO os da y que necesitariais para decidir?</label>
+      <div class="linea"></div>
+      <div class="linea"></div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 3: CALCULO -->
+  <div class="bloque">
+    <div class="bloque-titulo">
+      <div class="dot" style="background:#2471A3"></div>
+      <span style="color:#2471A3">3. Calculo economico — Impacto en el presupuesto familiar</span>
+    </div>
+    <div class="calc-grid">
+      <div class="calc-item">
+        <label>Coste real mensual</label>
+        <div class="calc-linea"></div>
+        <div style="font-size:10px;color:var(--muted);margin-top:4px">euros/mes</div>
+      </div>
+      <div class="calc-item">
+        <label>Coste real anual</label>
+        <div class="calc-linea"></div>
+        <div style="font-size:10px;color:var(--muted);margin-top:4px">euros/ano</div>
+      </div>
+      <div class="calc-item">
+        <label>% del presupuesto</label>
+        <div class="calc-linea"></div>
+        <div style="font-size:10px;color:var(--muted);margin-top:4px">sobre ingresos</div>
+      </div>
+    </div>
+    <div class="campo" style="margin-top:12px">
+      <label>¿Como afectaria esta oferta al presupuesto mensual de vuestra familia?</label>
+      <div class="linea"></div>
+      <div class="linea"></div>
+    </div>
+    <div class="campo">
+      <label>¿Podria vuestra familia asumir este gasto sin comprometer otros gastos esenciales?</label>
+      <div class="linea"></div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 4: PREGUNTAS -->
+  <div class="bloque">
+    <div class="bloque-titulo">
+      <div class="dot" style="background:#8E44AD"></div>
+      <span style="color:#8E44AD">4. Preguntas de reflexion — Superchallenge para vuestra familia</span>
+    </div>
+    <div id="preguntas-contenido"></div>
+  </div>
+
+  <!-- BLOQUE 5: DECISION -->
+  <div class="bloque">
+    <div class="bloque-titulo">
+      <div class="dot" style="background:var(--viu)"></div>
+      <span style="color:var(--viu)">5. Decision final del equipo</span>
+    </div>
+    <div class="campo">
+      <label>Nuestra decision</label>
+      <div class="decision-opts">
+        <div class="dec-opt s-si" onclick="selDec(this)">Si, la aceptamos</div>
+        <div class="dec-opt s-no" onclick="selDec(this)">No, la rechazamos</div>
+        <div class="dec-opt s-cond" onclick="selDec(this)">Si, con condiciones</div>
+      </div>
+    </div>
+    <div class="campo" style="margin-top:12px">
+      <label>Justificacion de la decision (argumento economico principal)</label>
+      <div class="linea"></div>
+      <div class="linea"></div>
+      <div class="linea"></div>
+    </div>
+    <div class="campo">
+      <label>Puntuacion del equipo para esta mision</label>
+      <div class="pts-row">
+        <label class="pts-opt"><input type="radio" name="pts"> Si la rechazamos con argumentos solidos</label>
+        <label class="pts-opt"><input type="radio" name="pts"> Si la aceptamos con condiciones justificadas</label>
+        <label class="pts-opt"><input type="radio" name="pts"> No la evaluamos completamente</label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TODAS LAS FICHAS -->
+<div id="todos">
+  <button class="back-btn" onclick="volver()">← Volver al selector</button>
+  <h2 style="font-family:'Syne',sans-serif;font-size:20px;margin-bottom:20px">Las 5 ofertas de la Mision 3</h2>
+  <div class="todos-grid" id="todos-contenido"></div>
+</div>
+
+<script>
+var FA = null;
+var D = {
+  garcia: {
+    nombre: 'Familia Garcia', icon: '👨‍👩‍👦', color: '#E67E22', colorLight: '#FEF9E7',
+    ofertaTitulo: 'Oferta Comercial — Plan Familiar Total · Seguros Alvear',
+    ofertaGrid: [
+      {l:'Producto',v:'Plan Familiar Total — seguro de vida, hogar y accidentes'},
+      {l:'Precio anunciado',v:'100 euros al mes (1.200 euros/ano)'},
+      {l:'Condiciones',v:'Permanencia minima de 18 meses. Penalizacion por cancelacion anticipada.'},
+      {l:'Descuento aplicado',v:'20% de descuento los primeros 6 meses (pasan a 80 euros/mes)'}
+    ],
+    ofertaDesc: 'Cuota real meses 1-6: 80 euros/mes. Cuota real meses 7-18: 100 euros/mes. Total 18 meses minimo: 480 + 1.200 = 1.680 euros. Coste medio mensual: 93,33 euros/mes.',
+    ofertaAlert: {tipo:'naranja', txt:'Permanencia: 18 meses. Si se cancela antes hay penalizacion economica.'},
+    preguntas: [
+      '¿Cuanto pagaria la Familia Garcia en total durante los 18 meses de permanencia?',
+      '¿Podria mejorar esta oferta en otra compania? ¿Como lo averiguariais?',
+      '¿Podria seguir con este gasto si uno de los ingresos familiares se reduce?'
+    ],
+    miniDesc: 'Plan Familiar Total: seguro de vida, hogar y accidentes. 100 euros/mes con permanencia de 18 meses. Descuento del 20% los primeros 6 meses.'
+  },
+  martin: {
+    nombre: 'Familia Martin', icon: '👩‍👧', color: '#27AE60', colorLight: '#D4EDDA',
+    ofertaTitulo: 'Oferta Comercial — Tarjeta Plus Ahorro · Supermercado FreshMart',
+    ofertaGrid: [
+      {l:'Producto',v:'Tarjeta de fidelizacion con descuentos en compras'},
+      {l:'Precio anunciado',v:'Gratuita (sin cuota anual)'},
+      {l:'Condiciones',v:'Compra minima mensual de 150 euros en FreshMart. Puntos canjeables a partir de 500 puntos.'},
+      {l:'Beneficio prometido',v:'5% de descuento en todos los productos de marca propia'}
+    ],
+    ofertaDesc: 'Si la Familia Martin gasta 150 euros/mes, ahorra un 5% en marca propia (aprox. 40% de la compra). Ahorro estimado: 150 x 0,40 x 0,05 = 3 euros/mes. Ahorro anual estimado: 36 euros. Coste real por condicion de compra minima: obliga a concentrar todas las compras en un solo supermercado.',
+    ofertaAlert: {tipo:'verde', txt:'Compra minima: 150 euros/mes en FreshMart. Puntos canjeables a partir de 500 (aprox. 4-5 meses acumulando).'},
+    preguntas: [
+      '¿Cuanto ahorra realmente la Familia Martin al mes con esta tarjeta?',
+      'Si la familia ya gastaba 150 euros/mes en supermercado, ¿cambia algo aceptar la tarjeta?',
+      '¿Que inconveniente tiene concentrar toda la compra en un solo supermercado?'
+    ],
+    miniDesc: 'Tarjeta de fidelizacion gratuita con 5% de descuento en marca propia. Requiere compra minima mensual de 150 euros. Puntos canjeables a partir de 500.'
+  },
+  ruiz: {
+    nombre: 'Familia Ruiz', icon: '👨‍👩‍👧‍👦', color: '#2471A3', colorLight: '#D6EAF8',
+    ofertaTitulo: 'Oferta Comercial — Seguro de Salud Privado · Clinica Fuertes',
+    ofertaGrid: [
+      {l:'Producto',v:'Seguro de salud privado para toda la familia (4 miembros)'},
+      {l:'Precio anunciado',v:'Precio especial: 47 euros/mes (precio normal: 67 euros/mes)'},
+      {l:'Condiciones',v:'Permanencia de 12 meses. Periodo de carencia de 6 meses para cirugias.'},
+      {l:'Informacion adicional',v:'Copago de 5 euros por consulta especialista + lista de exclusiones aplicables'}
+    ],
+    ofertaDesc: 'El precio de 47 euros corresponde al precio promocional del primer ano. Desde el mes 13 la cuota sube a 67 euros/mes. Total primer ano: 564 euros. Total desde ano 2: 804 euros/ano. Periodo de carencia: 6 meses sin cobertura para hospitalizacion y cirugia.',
+    ofertaAlert: {tipo:'azul', txt:'Periodo de carencia: 6 meses sin cobertura para hospitalizacion y cirugia. Precio sube a 67 euros/mes a partir del ano 2.'},
+    preguntas: [
+      'Si la Familia Ruiz tiene ya cobertura sanitaria publica, ¿que les anade realmente este seguro?',
+      '¿Cuanto pagaria la familia si mantiene el seguro 3 anos?',
+      '¿Que significa el periodo de carencia? ¿Podria suponer un problema para esta familia?'
+    ],
+    miniDesc: 'Seguro de salud familiar. 47 euros/mes el primer ano (luego 67 euros). Periodo de carencia de 6 meses para hospitalizacion. Copago de 5 euros por especialista.'
+  },
+  lopez: {
+    nombre: 'Familia Lopez', icon: '👴👵', color: '#8E44AD', colorLight: '#E8DAEF',
+    ofertaTitulo: 'Oferta Comercial — Kit Reformas Bano Todo Incluido · ReformaTot',
+    ofertaGrid: [
+      {l:'Producto',v:'Kit de reforma integral de bano — materiales + mano de obra'},
+      {l:'Precio total',v:'3.500 euros al contado o financiado en 24 meses a 0% de interes'},
+      {l:'Financiacion',v:'24 cuotas de 145,83 euros/mes (segun empresa, sin intereses declarados)'},
+      {l:'Condiciones',v:'Solo valido hasta fin de mes. Gestion tramite subvencion: 500 euros extra'}
+    ],
+    ofertaDesc: 'Precio al contado: 3.500 euros. Financiado: 24 x 145,83 = 3.499,92 euros (cuadra). Aparente 0% interes. Sin embargo, el servicio de "tramite de subvencion" de 500 euros es un extra que no garantiza obtener la subvencion.',
+    ofertaAlert: {tipo:'morado', txt:'El servicio de gestion de subvencion (500 euros) no garantiza obtener la subvencion. Urgencia: "solo valido hasta fin de mes".'},
+    preguntas: [
+      '¿Cuanto pagaria la Familia Lopez si contrata tambien la gestion de la subvencion?',
+      '¿Que tecnica publicitaria usa la clausula "solo valido hasta fin de mes"?',
+      '¿Es lo mismo un prestamo a 0% de interes que no pagar intereses? ¿Como lo verificariais?'
+    ],
+    miniDesc: 'Reforma integral de bano. 3.500 euros al contado o 24 cuotas de 145,83 euros. Gestion tramite subvencion: 500 euros adicionales sin garantia de exito.'
+  },
+  soto: {
+    nombre: 'Familia Soto', icon: '👨‍👩‍👧', color: '#C0392B', colorLight: '#FADBD8',
+    ofertaTitulo: 'Oferta Comercial — Pack Eficiencia Energetica · SolarPlus Murcia',
+    ofertaGrid: [
+      {l:'Producto',v:'Instalacion de paneles solares + kit de eficiencia energetica para el hogar'},
+      {l:'Precio anunciado',v:'Desde 1.800 euros (subvencionable hasta un 40% por el Plan MOVES III)'},
+      {l:'Ahorro prometido',v:'Hasta 1.200 euros anuales en factura electrica (segun folleto)'},
+      {l:'Servicios adicionales',v:'Mantenimiento anual: 120 euros/ano. Garantia de instalacion: 10 anos'}
+    ],
+    ofertaDesc: 'Precio sin subvencion: 1.800 euros. Con subvencion maxima del 40%: precio real estimado 1.080 euros. Ahorro prometido: hasta 1.200 euros/ano. Coste mantenimiento: 120 euros/ano. Retorno estimado de la inversion: 1.080 / (1.200 - 120) = aprox. 1 ano si se cumple el ahorro maximo.',
+    ofertaAlert: {tipo:'rojo', txt:'La subvencion del Plan MOVES III no esta garantizada y depende de la comunidad autonoma. El ahorro de 1.200 euros/ano es el maximo estimado, no garantizado.'},
+    preguntas: [
+      '¿En cuantos anos recuperaria la Familia Soto la inversion si el ahorro real es de 700 euros/ano?',
+      '¿Que pasaria si la subvencion no se concede? ¿Podria la familia asumir los 1.800 euros?',
+      '¿Que informacion necesitariais para saber si esta oferta es realmente rentable para vuestra familia?'
+    ],
+    miniDesc: 'Paneles solares + kit eficiencia energetica. Desde 1.800 euros (subvencionable hasta 40%). Ahorro prometido: hasta 1.200 euros/ano. Mantenimiento: 120 euros/ano.'
+  }
+};
+
+var colores = {
+  naranja: {bg:'#FEF9E7',border:'#E67E22',text:'#7D6608'},
+  verde: {bg:'#D4EDDA',border:'#27AE60',text:'#1A7A4A'},
+  azul: {bg:'#D6EAF8',border:'#2471A3',text:'#1A5276'},
+  morado: {bg:'#E8DAEF',border:'#8E44AD',text:'#6C3483'},
+  rojo: {bg:'#FADBD8',border:'#C0392B',text:'#922B21'}
+};
+
+function cargar(id) {
+  FA = id;
+  var d = D[id];
+
+  // Head
+  document.getElementById('fh').style.background = d.color;
+  document.getElementById('fh').innerHTML =
+    '<div class="fh-icon">' + d.icon + '</div>' +
+    '<div><div class="fh-mision">Mision 3 — Evaluamos una oferta</div>' +
+    '<div class="fh-sub">Sesion 8 · Taller de Emprendimiento y Finanzas Personales · 3 ESO · IES Miguel Hernandez, Ocana</div></div>' +
+    '<div class="fh-badge">' + d.nombre + '</div>';
+
+  // Bloque 1 titulo
+  document.getElementById('b1tit').innerHTML =
+    '<div class="dot" style="background:' + d.color + '"></div>' +
+    '<span style="color:' + d.color + '">1. ' + d.ofertaTitulo + '</span>';
+
+  // Oferta contenido
+  var gc = d.ofertaGrid.map(function(item) {
+    return '<div class="oferta-item"><label>' + item.l + '</label><p>' + item.v + '</p></div>';
+  }).join('');
+
+  var ac = d.ofertaAlert;
+  var aColor = colores[ac.tipo];
+  var alertHtml = '<div class="oferta-alert" style="background:' + aColor.bg + ';border-left:3px solid ' + aColor.border + ';color:' + aColor.text + '">' + ac.txt + '</div>';
+
+  document.getElementById('oferta-contenido').innerHTML =
+    '<div class="oferta-grid">' + gc + '</div>' +
+    '<div class="oferta-full"><label>Condiciones completas y calculo de coste real</label><p>' + d.ofertaDesc + '</p></div>' +
+    alertHtml;
+
+  // Preguntas
+  var pHtml = d.preguntas.map(function(p, i) {
+    return '<div class="campo"><label>Pregunta ' + (i+1) + '</label>' +
+      '<div style="background:var(--bg);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--text);margin-bottom:6px;font-weight:500">' + p + '</div>' +
+      '<div class="linea"></div><div class="linea"></div></div>';
+  }).join('');
+  document.getElementById('preguntas-contenido').innerHTML = pHtml;
+
+  document.getElementById('sel').style.display = 'none';
+  document.getElementById('todos').style.display = 'none';
+  document.getElementById('ficha').style.display = 'block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function mostrarTodos() {
+  var html = '';
+  Object.keys(D).forEach(function(id) {
+    var d = D[id];
+    html += '<div class="mini-ficha">' +
+      '<div class="mini-head" style="background:' + d.color + '">' +
+        '<div style="font-size:24px">' + d.icon + '</div>' +
+        '<div><div class="mini-head-tit">' + d.nombre + '</div>' +
+        '<div class="mini-oferta-tit">' + d.ofertaTitulo + '</div></div></div>' +
+      '<div class="mini-body">' + d.miniDesc + '<br>' +
+        '<span class="mini-key">Tecnicas a detectar</span>' +
+        '<button onclick="cargar(\'' + id + '\')" style="margin-top:8px;background:' + d.color + ';color:white;border:none;border-radius:6px;padding:5px 14px;font-family:Syne,sans-serif;font-weight:600;font-size:11px;cursor:pointer">Ver ficha completa</button>' +
+      '</div></div>';
+  });
+  document.getElementById('todos-contenido').innerHTML = html;
+  document.getElementById('sel').style.display = 'none';
+  document.getElementById('ficha').style.display = 'none';
+  document.getElementById('todos').style.display = 'block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function volver() {
+  document.getElementById('ficha').style.display = 'none';
+  document.getElementById('todos').style.display = 'none';
+  document.getElementById('sel').style.display = 'block';
+  FA = null;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function selDec(el) {
+  el.closest('.decision-opts').querySelectorAll('.dec-opt').forEach(function(o) { o.classList.remove('selected'); });
+  el.classList.add('selected');
+}
+</script>
+</body>
+</html>
